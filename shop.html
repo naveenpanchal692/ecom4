@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details | Michin Clothing Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="product.css" />
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Product Navigation">
+      <a href="index.html" class="brand">
+        <img src="../assets/logo.png" class="brand-logo" alt="Michin Logo" />
+        <span>Michin</span>
+      </a>
+
+      <div class="nav-utilities">
+        <a href="index.html#shop" class="nav-link">&larr; Back to Collection</a>
+
+        <!-- Cart Button -->
+        <button class="icon-btn" id="cartBtn" type="button" aria-label="Shopping Cart">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="badge hidden" id="cartBadge">0</span>
+        </button>
+
+        <!-- Guest Login/Register -->
+        <div class="nav-auth-group" id="guestNavAuth">
+          <a href="auth.html" class="nav-login-btn">Login</a>
+          <a href="auth.html#register" class="nav-register-btn">Register</a>
+        </div>
+
+        <!-- Logged-In Avatar -->
+        <div id="loggedInProfileMenu" hidden>
+          <span class="avatar" id="profileAvatar" title="Signed In">M</span>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Product Detail Container -->
+  <main class="pdp-wrapper">
+    <nav class="pdp-breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <a href="index.html#shop">Collection</a>
+      <span>/</span>
+      <strong id="crumbProductName">Product</strong>
+    </nav>
+
+    <!-- Top Product Showcase Card -->
+    <section class="pdp-card" aria-label="Product Overview">
+      <!-- Left: Multi-Image Gallery -->
+      <div class="pdp-gallery">
+        <div class="pdp-thumbs" id="pdpThumbList"></div>
+
+        <div class="pdp-main-stage">
+          <span class="pdp-tag" id="pdpTag">BESTSELLER</span>
+          <img id="pdpMainImage" src="" alt="Product image" />
+        </div>
+      </div>
+
+      <!-- Right: Price, Description, Size & Item Details -->
+      <div class="pdp-info">
+        <span class="pdp-category" id="pdpCategory">Bottom Wear</span>
+        <h1 class="pdp-title" id="pdpTitle">Loading Product...</h1>
+
+        <div class="pdp-rating-bar">
+          <span class="pdp-stars" id="pdpAvgStars">★★★★★</span>
+          <span class="pdp-rating-text" id="pdpRatingSummary">(4.9 &bull; 3 Reviews)</span>
+        </div>
+
+        <div class="pdp-price-box">
+          <span class="pdp-price" id="pdpPrice">₹2,499</span>
+          <span class="pdp-tax-note">Inclusive of all taxes &bull; Free shipping above ₹1,999</span>
+        </div>
+
+        <p class="pdp-desc" id="pdpDesc"></p>
+
+        <!-- Size Selector -->
+        <div class="pdp-size-section">
+          <div class="pdp-size-header">
+            <span>Select Size</span>
+            <strong id="selectedSizeLabel">M</strong>
+          </div>
+          <div class="pdp-size-grid" id="pdpSizeGrid"></div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="pdp-action-row">
+          <button type="button" class="btn-pdp-add" id="pdpAddToBagBtn">Add to Bag &#8594;</button>
+          <a href="index.html#shop" class="btn-pdp-back">Explore More</a>
+        </div>
+
+        <!-- Item Details & Specifications -->
+        <div class="pdp-specs-box">
+          <h3>Item Details &amp; Specifications</h3>
+          <ul class="pdp-highlights-list" id="pdpHighlights"></ul>
+          <div class="pdp-spec-grid" id="pdpSpecTable"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section class="pdp-reviews-card" id="reviews" aria-label="Customer Reviews">
+      <div class="reviews-header">
+        <div>
+          <span class="shop-eyebrow">VERIFIED FEEDBACK</span>
+          <h2>Customer Reviews</h2>
+        </div>
+        <div class="reviews-score-badge">
+          <strong id="reviewBigScore">4.9</strong>
+          <span>out of 5</span>
+        </div>
+      </div>
+
+      <div class="reviews-layout">
+        <!-- Existing & Newly Added Reviews List -->
+        <div class="reviews-list" id="reviewsList"></div>
+
+        <!-- Write a Review Form -->
+        <form class="review-form" id="reviewForm">
+          <h3>Write a Review</h3>
+          <p class="review-form-sub">Share your fit, fabric, and styling experience.</p>
+
+          <div class="form-group">
+            <label for="reviewerName">Your Name</label>
+            <input type="text" id="reviewerName" placeholder="e.g., Priya Verma" required />
+          </div>
+
+          <div class="form-group">
+            <label>Your Rating</label>
+            <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Select Star Rating">
+              <button type="button" class="star-btn active" data-star="1">&#9733;</button>
+              <button type="button" class="star-btn active" data-star="2">&#9733;</button>
+              <button type="button" class="star-btn active" data-star="3">&#9733;</button>
+              <button type="button" class="star-btn active" data-star="4">&#9733;</button>
+              <button type="button" class="star-btn active" data-star="5">&#9733;</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reviewComment">Review</label>
+            <textarea id="reviewComment" rows="4" placeholder="How was the fit, pearl/lace detailing, and denim quality?" required></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit-review">Post Review &#8594;</button>
+          <p class="form-status" id="reviewStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-Out Cart Drawer (Synced with index.html) -->
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart" aria-hidden="true">
+    <div class="cart-header">
+      <div>
+        <h3>Your Bag</h3>
+        <span class="cart-count-text" id="cartCountText">0 items</span>
+      </div>
+      <button type="button" class="cart-close-btn" id="closeCartBtn" aria-label="Close Cart">&#10005;</button>
+    </div>
+    <div class="cart-items" id="cartItemsContainer"></div>
+    <div class="cart-empty" id="cartEmptyState">
+      <p>Your Michin bag is currently empty.</p>
+      <a href="index.html#shop" class="btn-cart-browse" id="browseShopBtn">Browse Collection</a>
+    </div>
+    <div class="cart-footer" id="cartFooter" hidden>
+      <div class="cart-subtotal-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">₹0</strong>
+      </div>
+      <p class="cart-shipping-note">Free shipping on orders above ₹1,999</p>
+      <button type="button" class="btn-checkout" id="checkoutBtn">Proceed to Checkout &#8594;</button>
+      <button type="button" class="btn-clear-cart" id="clearCartBtn">Clear Bag</button>
+    </div>
+  </aside>
+
+  <script src="product.js"></script>
+  <script src="cart-order-bridge.js"></script>
+  <script src="navbar-sync.js"></script>
+</body>
+</html>

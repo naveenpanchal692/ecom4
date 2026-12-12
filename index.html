@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michin.Label</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav-container" aria-label="Main Navigation">
+      
+      <!-- Brand Name & Logo -->
+      <a href="#" class="brand">
+        <img src="../assets/logo.png" class="brand-logo" alt="Michin Logo" />
+        <span>Michin</span>
+      </a>
+
+      <!-- Primary Navigation Links (+ Mobile Search) -->
+      <ul class="nav-menu" id="navMenu">
+        <li class="mobile-search-item">
+          <input 
+            type="search" 
+            class="mobile-search-input" 
+            placeholder="Search products..." 
+            aria-label="Mobile Search" 
+          />
+        </li>
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#shop" class="nav-link">Shop</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <!-- Right Utility Actions -->
+      <div class="nav-utilities">
+        
+        <!-- Desktop Search Option -->
+        <div class="search-wrapper">
+          <span class="search-icon">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+          </span>
+          <input 
+            type="search" 
+            id="searchInput" 
+            class="search-input" 
+            placeholder="Search products..." 
+            aria-label="Search" 
+          />
+          <kbd class="search-kbd">/</kbd>
+        </div>
+
+        <!-- Cart Button in Navbar -->
+        <button class="icon-btn" id="cartBtn" type="button" aria-label="Shopping Cart">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+            <path d="M3 6h18"></path>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="badge hidden" id="cartBadge">0</span>
+        </button>
+
+        <!-- Notification Option -->
+        <div class="dropdown-wrapper">
+          <button class="icon-btn" id="notifBtn" aria-label="Notifications" aria-expanded="false">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span class="badge" id="notifBadge">3</span>
+          </button>
+
+          <div class="dropdown-panel notif-panel" id="notifDropdown">
+            <div class="dropdown-header">
+              <span>Notifications</span>
+              <button class="mark-read-btn" id="markReadBtn">Mark all read</button>
+            </div>
+            <div class="notif-list" id="notifList">
+              <div class="notif-item unread">
+                <p class="notif-title">Order #2049 Shipped</p>
+                <span class="notif-time">12 mins ago</span>
+              </div>
+              <div class="notif-item unread">
+                <p class="notif-title">Winter Drop is Live</p>
+                <span class="notif-time">2 hours ago</span>
+              </div>
+              <div class="notif-item unread">
+                <p class="notif-title">15% Member Discount Applied</p>
+                <span class="notif-time">1 day ago</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1. GUEST VIEW IN NAVBAR: First Visit / Logged Out -->
+        <div class="nav-auth-group" id="guestNavAuth">
+          <a href="auth.html" class="nav-login-btn">Login</a>
+          <a href="auth.html#register" class="nav-register-btn">Register</a>
+        </div>
+
+        <!-- 2. LOGGED-IN PROFILE VIEW IN NAVBAR: Shows after login -->
+        <div id="loggedInProfileMenu" hidden>
+          <div class="dropdown-wrapper">
+            <button class="profile-trigger" id="profileBtn" aria-label="User Profile" aria-expanded="false">
+              <span class="avatar" id="profileAvatar">NP</span>
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+
+            <div class="dropdown-panel profile-panel" id="profileDropdown">
+              <div class="profile-info">
+                <p class="profile-name" id="profileDisplayName">Naveen Panchal</p>
+                <p class="profile-email" id="profileDisplayEmail">naveen@valorstore.com</p>
+              </div>
+              <div class="dropdown-divider"></div>
+              <a href="#profile" class="dropdown-link">My Profile</a>
+              <a href="#orders" class="dropdown-link">Order History</a>
+              <a href="#settings" class="dropdown-link">Account Settings</a>
+              <div class="dropdown-divider"></div>
+              <a href="#logout" class="dropdown-link danger" id="signOutLink">Sign Out</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M3 12h18M3 6h18M3 18h18"></path>
+          </svg>
+        </button>
+
+      </div>
+    </nav>
+  </header>
+
+  <!-- Slide Gallery -->
+  <section class="gallery-section" id="home" aria-label="Featured Denim Deck">
+    <div class="gallery-card">
+      <!-- Left Column: Product Info & Actions -->
+      <div class="product-details">
+        <div>
+          <div class="product-meta">
+            <span class="product-badge" id="productTag">BESTSELLER</span>
+            <span class="product-counter" id="productCounter">01 / 03</span>
+          </div>
+
+          <h2 class="product-title" id="productName">Lumière Pearl Flare Jeans</h2>
+          <div class="product-price" id="productPrice">₹2,499</div>
+          <p class="product-desc" id="productDesc"></p>
+
+          <ul class="product-highlights" id="productHighlights"></ul>
+        </div>
+
+        <div class="product-actions">
+          <a href="shop.html" class="btn-shop" id="shopNowBtn">Shop This Piece &#8594;</a>
+          <div class="product-controls">
+            <button type="button" class="btn-outline" id="prevProductBtn">&larr; Prev Piece</button>
+            <button type="button" class="btn-primary" id="nextProductBtn">Next Piece &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: 3-Card Fanned Deck Stage -->
+      <div class="product-slider">
+        <div class="deck-stage" id="sliderViewport" aria-label="Fanned Image Cards">
+          <button type="button" class="deck-card deck-left" id="deckLeftCard" aria-label="Previous Image Card">
+            <img id="deckLeftImg" src="" alt="Left card view" />
+          </button>
+
+          <button type="button" class="deck-card deck-right" id="deckRightCard" aria-label="Next Image Card">
+            <img id="deckRightImg" src="" alt="Right card view" />
+          </button>
+
+          <button type="button" class="deck-card deck-center" id="deckCenterCard" aria-label="Active Full Image Card">
+            <img id="deckCenterImg" src="" alt="Center card view" />
+          </button>
+        </div>
+
+        <div class="deck-bottom-bar">
+          <button type="button" class="deck-nav-btn" id="prevImgBtn">&larr; Prev Card</button>
+          <div class="slide-dots" id="slideDots"></div>
+          <button type="button" class="deck-nav-btn" id="nextImgBtn">Next Card &rarr;</button>
+        </div>
+
+        <div class="thumbnail-row" id="thumbnailRow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop Section -->
+  <section class="clothing-shop-section" id="shop" aria-label="Michin Clothing Shop">
+    <div class="clothing-shop-container">
+
+      <!-- Shop Header & Category Filter Tabs -->
+      <div class="shop-header">
+        <div class="shop-title-group">
+          <span class="shop-eyebrow">MICHIN COLLECTION</span>
+          <h2 class="shop-heading">Designer &amp; Boutique Feel</h2>
+          <p class="shop-subtitle">
+            Signature wide-leg jeans designed for brunch dates, outings, and effortless everyday elegance.
+          </p>
+        </div>
+
+        <div class="shop-tabs" role="tablist" aria-label="Clothing Categories">
+          <button class="shop-tab active" type="button" data-category="all">All</button>
+          <button class="shop-tab" type="button" data-category="hoodies">Bottom Wear</button>
+          <button class="shop-tab" type="button" data-category="knitwear">Party &amp; Brunch</button>
+          <button class="shop-tab" type="button" data-category="coords">Co-ord Sets</button>
+          <button class="shop-tab" type="button" data-category="tees">Tees &amp; Tops</button>
+        </div>
+      </div>
+
+      <!-- Responsive Clothing Grid -->
+      <div class="shop-grid" id="shopGrid"></div>
+
+      <!-- Empty Search State -->
+      <div class="shop-empty" id="shopEmpty" hidden>
+        <p>No outfits found matching your filter.</p>
+        <button class="btn-reset-filter" id="resetShopFilter" type="button">Show All Outfits</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section" id="about" aria-label="About Michin Clothing Co.">
+    <div class="about-container">
+
+      <!-- LEFT SIDE: Brand Visual / Logo & Aesthetic Card -->
+      <div class="about-media">
+        <div class="about-image-frame">
+          <img
+            src="../assets/logo.png"
+            alt="Michin Clothing Co. Brand Story"
+            class="about-main-img"
+          />
+        </div>
+        <div class="about-experience-badge">
+          <span class="badge-number">100%</span>
+          <span class="badge-label">Cozy Combed Cotton</span>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE: Brand Story & Highlights -->
+      <div class="about-content">
+        <span class="about-eyebrow">OUR STORY</span>
+        <h2 class="about-heading">Crafted for Cozy Everyday Streetwear</h2>
+        <p class="about-text">
+          <strong>Michin Clothing Co.</strong> was born from a simple idea: everyday outfits should feel as warm and comforting as your favorite hoodie while looking effortlessly stylish. We blend pastel aesthetics, playful kawaii-inspired details, and durable heavyweight fabrics.
+        </p>
+        <p class="about-text">
+          Every piece is thoughtfully designed in small batches with pre-shrunk combed cotton, breathable knits, and relaxed silhouettes made to move with you through every season.
+        </p>
+
+        <!-- Brand Pillars / Stats -->
+        <div class="about-pillars">
+          <div class="pillar-card">
+            <h3>320 GSM</h3>
+            <p>Heavyweight Fleece</p>
+          </div>
+          <div class="pillar-card">
+            <h3>Small Batch</h3>
+            <p>Thoughtful Craftsmanship</p>
+          </div>
+          <div class="pillar-card">
+            <h3>All-Day Fit</h3>
+            <p>Relaxed Comfort Cuts</p>
+          </div>
+        </div>
+
+        <div class="about-actions">
+          <a href="#shop" class="btn-about-primary">Explore Collection &#8594;</a>
+          <a href="#contact" class="btn-about-outline">Get in Touch</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact US -->
+  <section class="contact-section" id="contact" aria-label="Contact Michin Clothing Co.">
+    <div class="contact-container">
+
+      <!-- LEFT SIDE: Direct Contact Channels -->
+      <div class="contact-info">
+        <span class="contact-eyebrow">GET IN TOUCH</span>
+        <h2 class="contact-heading">We’d Love to Hear From You</h2>
+        <p class="contact-subtext">
+          Have a question about sizing, custom orders, or your shipment? Reach out directly via email, Instagram DM, or phone.
+        </p>
+
+        <div class="contact-cards">
+          <!-- Email -->
+          <a href="mailto:support@michinclothing.com" class="contact-item">
+            <div class="contact-icon">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </div>
+            <div>
+              <h4>Email Us</h4>
+              <p>support@michinclothing.com</p>
+            </div>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://instagram.com/michin.label" target="_blank" rel="noopener noreferrer" class="contact-item">
+            <div class="contact-icon">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </div>
+            <div>
+              <h4>Instagram</h4>
+              <p>@michin.label</p>
+            </div>
+          </a>
+
+          <!-- Mobile / WhatsApp -->
+          <a href="tel:+919876543210" class="contact-item">
+            <div class="contact-icon">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </div>
+            <div>
+              <h4>Mobile &amp; WhatsApp</h4>
+              <p>+91 98765 43210</p>
+            </div>
+          </a>
+
+          <!-- Studio Location & Hours -->
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <div>
+              <h4>Studio &amp; Support Hours</h4>
+              <p>Mon – Sat, 10:00 AM – 7:00 PM IST</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE: Quick Message Form -->
+      <form class="contact-form" id="contactForm">
+        <h3 class="form-title">Send a Message</h3>
+
+        <div class="form-group">
+          <label for="senderName">Your Name</label>
+          <input type="text" id="senderName" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="senderEmail">Email Address</label>
+            <input type="email" id="senderEmail" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="senderPhone">Mobile Number</label>
+            <input type="tel" id="senderPhone" placeholder="+91 98765 43210" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="senderMessage">Message</label>
+          <textarea id="senderMessage" rows="4" placeholder="Write your query about orders, sizes, or collaborations..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-contact-submit">Send Message &#8594;</button>
+        <p class="form-status" id="formStatus" aria-live="polite"></p>
+      </form>
+
+    </div>
+  </section>
+
+  <!-- Slide-Out Cart Drawer -->
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart" aria-hidden="true">
+    <div class="cart-header">
+      <div>
+        <h3>Your Bag</h3>
+        <span class="cart-count-text" id="cartCountText">0 items</span>
+      </div>
+      <button type="button" class="cart-close-btn" id="closeCartBtn" aria-label="Close Cart">&#10005;</button>
+    </div>
+
+    <!-- Cart Items List -->
+    <div class="cart-items" id="cartItemsContainer"></div>
+
+    <!-- Empty Cart Message -->
+    <div class="cart-empty" id="cartEmptyState">
+      <p>Your Michin bag is currently empty.</p>
+      <a href="#shop" class="btn-cart-browse" id="browseShopBtn">Browse Collection</a>
+    </div>
+
+    <!-- Cart Footer with Total & Checkout -->
+    <div class="cart-footer" id="cartFooter" hidden>
+      <div class="cart-subtotal-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">₹0</strong>
+      </div>
+      <p class="cart-shipping-note">Free shipping on orders above ₹1,999</p>
+      <button type="button" class="btn-checkout" id="checkoutBtn">Proceed to Checkout &#8594;</button>
+      <button type="button" class="btn-clear-cart" id="clearCartBtn">Clear Bag</button>
+    </div>
+  </aside>
+
+  <script src="main.js"></script>
+  <script src="cart-order-bridge.js"></script>
+  <script src="navbar-sync.js"></script>
+  <script src="order-history-modal.js"></script>
+  <script src="notifications.js"></script>
+</body>
+</html>

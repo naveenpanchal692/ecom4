@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile | Michin Clothing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="profile.css" />
+</head>
+<body>
+  <header class="profile-topbar">
+    <a href="index.html" class="brand-link">
+      <img src="../assets/logo.png" alt="Michin" class="brand-logo" onerror="this.style.display='none'">
+      <span class="brand-title">Michin</span>
+    </a>
+    <div class="topbar-actions">
+      <a href="index.html" class="nav-pill">← Back to Store</a>
+      <button type="button" id="profileLogoutBtn" class="logout-pill">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="profile-wrapper">
+    <!-- Hero Card with Profile Image Upload -->
+    <section class="profile-hero-card">
+      <div class="avatar-upload-box">
+        <div class="avatar-circle" id="profileAvatar">
+          <img id="avatarPreviewImg" alt="Profile Photo" hidden />
+          <span id="avatarInitials">NP</span>
+        </div>
+        <label for="profileImgInput" class="avatar-edit-badge" title="Upload Profile Photo">
+          📷
+        </label>
+        <input type="file" id="profileImgInput" accept="image/*" hidden />
+      </div>
+
+      <div class="hero-meta">
+        <div class="hero-badges">
+          <span class="member-badge">MICHIN MEMBER</span>
+          <span class="completion-badge" id="completionStatus">0/6 Optional Details Filled</span>
+        </div>
+        <h1 id="heroDisplayName">Member Name</h1>
+        <p id="heroUsernameEmail">@username · email@example.com</p>
+        <div class="photo-controls">
+          <label for="profileImgInput" class="photo-link-btn">Upload / Change Photo</label>
+          <button type="button" id="removePhotoBtn" class="photo-remove-btn" hidden>Remove Photo</button>
+        </div>
+      </div>
+
+      <a href="auth.html#update-password" class="secondary-action-btn">Change Password</a>
+    </section>
+
+    <div id="profileAlert" class="profile-alert" hidden></div>
+
+    <!-- Personal & Delivery Form -->
+    <form id="profileForm" class="profile-form-card" novalidate>
+      <div class="card-header">
+        <h2>Personal & Delivery Details</h2>
+        <p>Your username stays locked permanently. You can add or update your profile photo, D.O.B, mobile number, social link, and address anytime after registration.</p>
+      </div>
+
+      <div class="form-grid">
+        <div class="field-group">
+          <label for="profUsername">Fixed Username (Locked)</label>
+          <input type="text" id="profUsername" readonly />
+        </div>
+
+        <div class="field-group">
+          <label for="profName">Full Name *</label>
+          <input type="text" id="profName" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="field-group">
+          <label for="profEmail">Email Address *</label>
+          <input type="email" id="profEmail" placeholder="you@example.com" required />
+        </div>
+
+        <div class="field-group">
+          <label for="profDob">Date of Birth (D.O.B) — Optional</label>
+          <input type="date" id="profDob" />
+        </div>
+
+        <div class="field-group">
+          <label for="profMobile">Mobile Number — Optional</label>
+          <input type="tel" id="profMobile" placeholder="+91 98765 43210" maxlength="15" />
+        </div>
+
+        <div class="field-group">
+          <label for="profLink">Instagram / Social / Website Link — Optional</label>
+          <input type="url" id="profLink" placeholder="https://instagram.com/yourhandle" />
+        </div>
+
+        <div class="field-group full-width">
+          <label for="profAddress">House / Street / Locality Address — Optional</label>
+          <textarea id="profAddress" rows="2" placeholder="Fill anytime after registration: House No., Street, Locality"></textarea>
+        </div>
+
+        <div class="field-group full-width">
+          <label for="profCityStatePin">City, State & Pincode — Optional</label>
+          <input type="text" id="profCityStatePin" placeholder="e.g., Panipat, Haryana - 132103" />
+        </div>
+      </div>
+
+      <div class="form-footer">
+        <button type="submit" id="saveProfileBtn" class="primary-save-btn">Save Profile & Photo →</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="profile.js"></script>
+  <script src="navbar-sync.js"></script>
+</body>
+</html>

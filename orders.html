@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Checkout &amp; Orders | Michin Clothing Co.</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="orders.css" />
+</head>
+<body>
+  <header class="site-header" id="mainHeader">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo" aria-label="Michin Home">
+        <img src="../assets/logo.png" alt="Michin Clothing Co." onerror="this.style.display='none'" />
+        <span>MICHIN</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="orders.html" class="active">Orders</a>
+      </nav>
+      <div class="nav-actions" id="navUserArea">
+        <a href="auth.html" class="btn-outline">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="order-shell">
+    <div class="stepper" aria-label="Checkout Steps">
+      <div class="step-pill active" data-step="1">1. Cart &amp; Items</div>
+      <div class="step-pill" data-step="2">2. Delivery Location</div>
+      <div class="step-pill" data-step="3">3. Proceed to Payment</div>
+    </div>
+
+    <div id="orderAlert" class="order-alert" role="alert" hidden></div>
+
+    <section class="order-grid">
+      <div class="order-left">
+        <!-- STEP 1: CART ITEMS -->
+        <div class="card" id="step1Card">
+          <div class="card-head">
+            <h2>1. Selected Items from Cart</h2>
+            <a href="shop.html" class="link-subtle">+ Add more from Shop</a>
+          </div>
+          <div id="cartItemsContainer" class="items-list"></div>
+        </div>
+
+        <!-- STEP 2: DELIVERY LOCATION -->
+        <div class="card" id="step2Card">
+          <div class="card-head">
+            <h2>2. Choose Delivery Location</h2>
+            <span class="badge-secure">Validated Address</span>
+          </div>
+
+          <div id="savedAddressBox" class="saved-address-box" hidden>
+            <label class="radio-card">
+              <input type="radio" name="addressMode" id="useSavedAddress" value="saved" checked />
+              <div>
+                <strong>Saved Profile Address</strong>
+                <p id="savedAddressPreview"></p>
+              </div>
+            </label>
+          </div>
+
+          <div class="saved-address-box">
+            <label class="radio-card">
+              <input type="radio" name="addressMode" id="useCustomAddress" value="custom" />
+              <div>
+                <strong>Deliver to a New / Specific Location</strong>
+                <p>Enter recipient details and delivery address below.</p>
+              </div>
+            </label>
+          </div>
+
+          <form id="locationForm" class="form-grid" novalidate>
+            <div class="field">
+              <label for="recipientName">Full Name *</label>
+              <input type="text" id="recipientName" maxlength="80" required placeholder="Recipient full name" />
+            </div>
+            <div class="field">
+              <label for="recipientPhone">Mobile Number *</label>
+              <input type="tel" id="recipientPhone" maxlength="15" required placeholder="10-digit mobile number" />
+            </div>
+            <div class="field full">
+              <label for="streetAddress">House / Flat / Street Address *</label>
+              <input type="text" id="streetAddress" maxlength="180" required placeholder="House no., street, landmark" />
+            </div>
+            <div class="field">
+              <label for="cityName">City *</label>
+              <input type="text" id="cityName" maxlength="60" required placeholder="City" />
+            </div>
+            <div class="field">
+              <label for="stateName">State *</label>
+              <input type="text" id="stateName" maxlength="60" required placeholder="State" />
+            </div>
+            <div class="field">
+              <label for="pinCode">Pincode *</label>
+              <input type="text" id="pinCode" maxlength="6" inputmode="numeric" required placeholder="6-digit PIN" />
+            </div>
+          </form>
+
+          <div class="card-actions">
+            <button type="button" id="confirmLocationBtn" class="btn-primary">
+              Confirm Location &amp; Continue →
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: PROCEED TO PAYMENT -->
+        <div class="card is-locked" id="step3Card">
+          <div class="card-head">
+            <h2>3. Proceed to Payment</h2>
+            <span class="badge-muted" id="paymentLockBadge">Confirm location first</span>
+          </div>
+
+          <div id="selectedLocationSummary" class="location-summary" hidden></div>
+
+          <div class="payment-options">
+            <label class="radio-card">
+              <input type="radio" name="paymentMethod" value="UPI" checked />
+              <div>
+                <strong>UPI (GPay / PhonePe / BHIM)</strong>
+                <p>Instant verification reference required before order confirmation.</p>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="paymentMethod" value="CARD" />
+              <div>
+                <strong>Debit / Credit Card</strong>
+                <p>Never enter raw CVV/PIN in browser storage; use gateway checkout.</p>
+              </div>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="paymentMethod" value="COD" />
+              <div>
+                <strong>Cash on Delivery (COD)</strong>
+                <p>₹199 COD handling fee applies. Payable upon delivery.</p>
+              </div>
+            </label>
+          </div>
+
+          <div class="card-actions">
+            <button type="button" id="proceedPaymentBtn" class="btn-accent" disabled>
+              Proceed to Payment →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT SUMMARY -->
+      <aside class="order-right">
+        <div class="card sticky-card">
+          <h3>Order Summary</h3>
+          <div class="summary-row">
+            <span>Items Subtotal</span>
+            <strong id="subtotalText">₹0</strong>
+          </div>
+          <div class="summary-row">
+            <span>Delivery Fee</span>
+            <strong id="shippingText">₹0</strong>
+          </div>
+          <div class="summary-row total-row">
+            <span>Total Payable</span>
+            <strong id="totalText">₹0</strong>
+          </div>
+          <p class="security-note">
+            🔒 Inputs are sanitized, session-checked, and orders sync directly to Michin records.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <!-- PLACED ORDERS HISTORY -->
+    <section class="card orders-history-card">
+      <div class="card-head">
+        <h2>Your Recent Orders</h2>
+      </div>
+      <div id="ordersListContainer" class="orders-list"></div>
+    </section>
+  </main>
+
+  <script src="navbar-sync.js"></script>
+  <script src="orders.js?v=700"></script>
+  <script src="notifications.js"></script>
+</body>
+</html>
